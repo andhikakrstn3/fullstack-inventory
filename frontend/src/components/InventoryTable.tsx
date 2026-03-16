@@ -15,13 +15,15 @@ interface Props {
 }
 
 const COLUMNS = [
-  { key: "sku", label: "SKU" },
-  { key: "name", label: "Name" },
-  { key: "category", label: "Category" },
-  { key: "warehouse", label: "Warehouse" },
-  { key: "quantity_on_hand", label: "Quantity" },
-  { key: "stock_status", label: "Status" },
-  { key: "last_updated", label: "Last Updated" },
+  { key: "item_id", label: "ID", sortable: false },
+  { key: "sku", label: "SKU", sortable: true },
+  { key: "name", label: "Name", sortable: true },
+  { key: "category", label: "Category", sortable: true },
+  { key: "warehouse", label: "Warehouse", sortable: true },
+  { key: "quantity_on_hand", label: "Quantity", sortable: true },
+  { key: "reorder_threshold", label: "Reorder Threshold", sortable: false },
+  { key: "stock_status", label: "Status", sortable: false },
+  { key: "last_updated", label: "Last Updated", sortable: true },
 ];
 
 function SortIcon({ column, sortBy, sortOrder }: { column: string; sortBy: string; sortOrder: string }) {
@@ -47,10 +49,10 @@ export default function InventoryTable({
           <Table.Tr>
             {COLUMNS.map((col) => (
               <Table.Th key={col.key}>
-                <UnstyledButton onClick={() => col.key !== "stock_status" && onSort(col.key)}>
+                <UnstyledButton onClick={() => col.sortable && onSort(col.key)}>
                   <Group gap={4}>
                     <Text fw={600} size="sm">{col.label}</Text>
-                    {col.key !== "stock_status" && (
+                    {col.sortable && (
                       <Center>
                         <SortIcon column={col.key} sortBy={filters.sort_by} sortOrder={filters.sort_order} />
                       </Center>
@@ -64,11 +66,13 @@ export default function InventoryTable({
         <Table.Tbody>
           {items.map((item) => (
             <Table.Tr key={item.item_id}>
+              <Table.Td>{item.item_id}</Table.Td>
               <Table.Td>{item.sku}</Table.Td>
               <Table.Td>{item.name}</Table.Td>
               <Table.Td>{item.category}</Table.Td>
               <Table.Td>{item.warehouse}</Table.Td>
               <Table.Td>{item.quantity_on_hand}</Table.Td>
+              <Table.Td>{item.reorder_threshold}</Table.Td>
               <Table.Td>
                 <StockBadge status={item.stock_status} />
               </Table.Td>
@@ -77,7 +81,7 @@ export default function InventoryTable({
           ))}
           {items.length === 0 && (
             <Table.Tr>
-              <Table.Td colSpan={7}>
+              <Table.Td colSpan={9}>
                 <Text ta="center" c="dimmed" py="md">No items found</Text>
               </Table.Td>
             </Table.Tr>
