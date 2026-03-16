@@ -1,0 +1,6 @@
+sku,warehouse,transaction_type,quantity,timestamp
+SKU-0001,Warehouse A,restock,25,2026-03-16T10:00:00
+SKU-0002,Warehouse B,sale,3,2026-03-16T11:00:00
+SKU-0003,Warehouse A,adjustment,50,2026-03-16T12:00:00
+SKU-9999,Warehouse A,restock,10,2026-03-16T13:00:00
+SKU-0004,Warehouse C,restock,50,2026-03-16T14:00:00

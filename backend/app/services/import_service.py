@@ -47,12 +47,19 @@ def process_csv_import(db: Session, file_content: bytes) -> ImportSummary:
 
         item = db.query(InventoryItem).filter(
             InventoryItem.sku == sku,
-            InventoryItem.warehouse == warehouse,
         ).first()
 
         if not item:
-            errors.append(ImportErrorSchema(row=idx, message=f"SKU '{sku}' not found in warehouse '{warehouse}'"))
-            continue
+            item = InventoryItem(
+                sku=sku,
+                name=sku,
+                category="Uncategorized",
+                warehouse=warehouse,
+                quantity_on_hand=0,
+                reorder_threshold=10,
+                last_updated=datetime.utcnow(),
+            )
+            db.add(item)
 
         if tx_type == "restock":
             item.quantity_on_hand += quantity
